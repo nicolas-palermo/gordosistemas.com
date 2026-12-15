@@ -1,17 +1,26 @@
 "use client";
 
-import { startPortrait } from "./glitch";
-import type { PortraitGrids } from "./glitch";
+import { useState } from "react";
+
+import { startPortrait } from "./start-portrait";
+import type { PortraitGrids } from "./start-portrait";
 
 interface PortraitCanvasProps {
   className: string;
   grids: PortraitGrids;
 }
 
-export const PortraitCanvas = ({ className, grids }: PortraitCanvasProps) => (
-  <canvas
-    aria-hidden="true"
-    className={className}
-    ref={(canvas) => (canvas ? startPortrait(canvas, grids) : undefined)}
-  />
-);
+export const PortraitCanvas = ({ className, grids }: PortraitCanvasProps) => {
+  const [useGpu, setUseGpu] = useState(true);
+  const onGpuLost = () => setUseGpu(false);
+  return (
+    <canvas
+      aria-hidden="true"
+      className={className}
+      key={useGpu ? "gpu" : "2d"}
+      ref={(canvas) =>
+        canvas ? startPortrait(canvas, { grids, onGpuLost, useGpu }) : undefined
+      }
+    />
+  );
+};
