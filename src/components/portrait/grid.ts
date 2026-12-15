@@ -1,13 +1,9 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-export interface Run {
-  level: string | null;
-  text: string;
-}
-
 export interface Grid {
-  rows: Run[][];
+  letters: string[];
+  levels: string[];
 }
 
 export interface InkBox {
@@ -22,28 +18,6 @@ const GRID_DIR = path.join(process.cwd(), "src/components/portrait");
 const readRows = (name: string): string[] => {
   const text = readFileSync(path.join(GRID_DIR, name), "utf-8");
   return text.endsWith("\n") ? text.slice(0, -1).split("\n") : text.split("\n");
-};
-
-const toRuns = (letters: string, levels: string): Run[] => {
-  const runs: Run[] = [];
-  for (const [index, letter] of [...(letters || " ")].entries()) {
-    const level = letter === " " ? null : (levels[index] ?? "0");
-    const last = runs.at(-1);
-    if (last && last.level === level) {
-      last.text += letter;
-    } else {
-      runs.push({ level, text: letter });
-    }
-  }
-  return runs;
-};
-
-export const readGrid = (name: string): Grid => {
-  const letters = readRows(`${name}.txt`);
-  const levels = readRows(`${name}-levels.txt`);
-  return {
-    rows: letters.map((row, index) => toRuns(row, levels[index] ?? "")),
-  };
 };
 
 export const inkBox = (names: string[]): InkBox => {
@@ -64,3 +38,13 @@ export const inkBox = (names: string[]): InkBox => {
   }
   return { cols: right - left + 1, left, rows: bottom - top + 1, top };
 };
+
+const crop = (rows: string[], box: InkBox): string[] =>
+  rows
+    .slice(box.top, box.top + box.rows)
+    .map((row) => row.slice(box.left, box.left + box.cols).padEnd(box.cols));
+
+export const readGrid = (name: string, box: InkBox): Grid => ({
+  letters: crop(readRows(`${name}.txt`), box),
+  levels: crop(readRows(`${name}-levels.txt`), box),
+});
