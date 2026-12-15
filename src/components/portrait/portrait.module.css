@@ -1,125 +1,19 @@
 .frame {
   --scale: 0.5;
-  --cell-w: 4.8px;
-  --cell-h: 8px;
   flex: none;
-  height: calc(var(--ink-rows) * var(--cell-h) * var(--scale));
-  position: relative;
-  width: calc(var(--ink-cols) * var(--cell-w) * var(--scale));
-}
-
-.portrait,
-.glitch {
-  left: calc(var(--ink-left) * var(--cell-w) * var(--scale) * -1);
-  position: absolute;
-  top: calc(var(--ink-top) * var(--cell-h) * var(--scale) * -1);
-}
-
-.portrait {
-  color: var(--fg);
-  font: 500 8px/8px var(--font-mono);
-  height: 1080px;
   margin: 0;
-  pointer-events: none;
-  transform: scale(calc(var(--scale) * var(--fit-x, 1)), var(--scale));
-  transform-origin: 0 0;
-  user-select: none;
-  white-space: pre;
-  width: 1752px;
+  max-width: 100%;
+  width: calc(var(--ink-cols) * 4.8px * var(--scale));
 }
 
-.portrait b {
-  font-weight: inherit;
-}
-
-.light {
-  display: none;
-}
-
-.glitch {
-  height: calc(1080px * var(--scale));
-  pointer-events: none;
-  width: calc(1752px * var(--scale));
-}
-
-.portrait b[data-step="0"] {
-  opacity: 0.04;
-}
-.portrait b[data-step="1"] {
-  opacity: 0.07;
-}
-.portrait b[data-step="2"] {
-  opacity: 0.1;
-}
-.portrait b[data-step="3"] {
-  opacity: 0.14;
-}
-.portrait b[data-step="4"] {
-  opacity: 0.18;
-}
-.portrait b[data-step="5"] {
-  opacity: 0.23;
-}
-.portrait b[data-step="6"] {
-  opacity: 0.28;
-}
-.portrait b[data-step="7"] {
-  opacity: 0.33;
-}
-.portrait b[data-step="8"] {
-  opacity: 0.4;
-}
-.portrait b[data-step="9"] {
-  opacity: 0.47;
-}
-.portrait b[data-step="a"] {
-  opacity: 0.55;
-}
-.portrait b[data-step="b"] {
-  opacity: 0.64;
-}
-.portrait b[data-step="c"] {
-  opacity: 0.72;
-}
-.portrait b[data-step="d"] {
-  opacity: 0.81;
-}
-.portrait b[data-step="e"] {
-  opacity: 0.91;
-}
-.portrait b[data-step="f"] {
-  opacity: 1;
-}
-
-@media (prefers-color-scheme: light) {
-  .dark {
-    display: none;
-  }
-
-  .light {
-    color: var(--fg-strong);
-    display: block;
-  }
-
-  .light b[data-step="c"] {
-    font-weight: 600;
-  }
-
-  .light b[data-step="d"] {
-    font-weight: 700;
-  }
-
-  .light b[data-step="e"] {
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: -0.6px;
-  }
-
-  .light b[data-step="f"] {
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: -1.2px;
-  }
+.canvas {
+  -webkit-tap-highlight-color: transparent;
+  aspect-ratio: calc(var(--ink-cols) * 4.8) / calc(var(--ink-rows) * 8);
+  display: block;
+  font: 500 8px var(--font-mono);
+  height: auto;
+  touch-action: pan-y;
+  width: 100%;
 }
 
 @media (max-width: 640px) {
